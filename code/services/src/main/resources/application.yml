@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /identity-platform/v1
+
+spring:
+  application:
+    name: identity-platform-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://39.105.212.130:3306/unified_identity_platform?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:DevRoot@2026}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    table: flyway_schema_history
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.aistudio.service.entity
+  global-config:
+    db-config:
+      id-type: auto
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: identity-platform-template-secret-key-2026-must-be-long-enough-for-hmac
+  expiration: 86400000
+
+oss:
+  endpoint: https://oss.sd-jn-scyd-gyhlwzq-icp.inspurcloudoss.com
+  access-key: NjkxYmEwZDgtYWJkOS00MDZjLTlhMDItZTQ2Y2MxZWRiNzc1
+  secret-key: Y2MxODFlMDMtYTczZi00NjNiLTkyNjYtMmI1MjY3OTMwMjU4
+  bucket-name: uoc
+  download-url: https://uoc.oss.sd-jn-scyd-gyhlwzq-icp.inspurcloudoss.com
+  region: sd-jn-scyd-gyhlwzq-icp
+
+rsa:
+  private-key: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC3Y0MMaqTWYGuiWVwphqjNl5mh+ez5rLRKNp7RI1ENbPTjzTLW0AN/ifzCII8MdRBfyL0qPayITvmSrV+X3H4SpzrjH+XX9EFgS+WzNXIyX3BJ0AHveT0cC2ksZuA8IGaUIyBZR/qYqN0EAYVMxeuH7Q8yv3Brg9UAKcCTMJRTCzBBtv6/jDYNmN99+u7UEAl9qZiQ7OuVjmFyO8Xbh7kllAYwEHU4Js9gHMZXZ3JN4Qj+weVSG8lb74UBP4yt4JYDPAqLaeH+uxZyvl1qv8dnFOMySnf6SNUtUYELzZ/6vbccG0zxDYEvlZkA/pNsB+rvsRNlRKRnyZmDrCx7bzRPAgMBAAECggEAAPkCpN1+YuMml+PMOdhh8n6M98hchlx/UBaRvr900W8+ymQWLwBHVyNW1wlsZUKvsgwksZq4B2OAvJp8QdEBFKEGjm9KYL+UMWoswQCkLkE35Ifjvy7QDY3cYnMSy/X1JVRWJRakQnckKPdVw/HezVXuuTRZ9ujqCyStjN3eJxdELbjpqkPy7YHS+cHZW9QTIsp5Ur3N2tLR6/77qchFAkv7m0kqAKmiNphPqXf+9/G3Y78SaKbqmw+i8snh+nPOV6NWGEZn10OcdtlJ+vpblV2zrvQ/cM4zZRxgVDRqfHFBuCyEo3WpqyawoT6zqJIbHzWnGiWwxKzf5U8MY+2qSQKBgQDxOWMOS8/qwgxa70qHIqslqOnATpfnlcNohgNd3aUK1PRsH7vcwrqv6YpHW0L/20oAi2pye4w3+oejyyHoPvdG1lgJqcMBcTAQXJKzjAb9ocCrOn9HDACx/iOq12IJLvKbxvlSOyl4tjQoS9UCJ5nY2eY2ud6oNxt2oUR8bvA+2QKBgQDCnvKQinDUL3W9xv5NVhTt1MqP4xJrFzsPZblAHAw9YkNz0NY+qC2oEiae5Xt6D5ByCVx9T5dGR1Qm8YEc16WVd1h6b/N3CHGSFV7PMRQasqqiRVX3vARRWfrm636YqODgbSNYTDEvRmyGkBhp6WffnDKi4eKXETwY2R4kGThjZwKBgEFUTmxvwcaNeTUje2avz/QqE+xeHKu+lqZ3LPA999XAKNYjnghCwLalpCqBH9sVM6yEFXcd2LLMafHFMNCqROPtZvhu/n4kfmTf/Wcc9EO6i+iTtiayrHmIH3bEUCu2iEQCFkHb/fZQOj3zk6O6v+LH2J5XpmKeUhTFxjuA/BW5AoGAb1KZ7wGxXj2zfJVJuxTlLdFM+JbrXyRPnRQTrc8dVTNS3/lxwy9RxlRzkOo1AfHLLt+Z7vfK0OFWClyT/NqBFYjJrGdC/TBwPh5JN/ybwlW2ctF0Rhte4OW2NcY4iLv4vYbP897JN4Bx7VqZDGP9DZP8Bt1sTfsGxDPVINLoRTsCgYB3o1bjj+9/BTuQ+ELJ4dSPImZux9qsfNvKiUhJEbExYIt22dAv3Fv1UZdBcyAB8f3QBQEgZl4cz4dIzNobDps7WxGmxEP3hsTlJwZB7wfe1EE2EBq3JlsBdlyp5M0qWNkRf1RwNEyl2uTAw5WRUMFlMF06TXwEAURhM67hi4WwIw==
+  public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt2NDDGqk1mBrollcKYaozZeZofns+ay0Sjae0SNRDWz0480y1tADf4n8wiCPDHUQX8i9Kj2siE75kq1fl9x+Eqc64x/l1/RBYEvlszVyMl9wSdAB73k9HAtpLGbgPCBmlCMgWUf6mKjdBAGFTMXrh+0PMr9wa4PVACnAkzCUUwswQbb+v4w2DZjfffru1BAJfamYkOzrlY5hcjvF24e5JZQGMBB1OCbPYBzGV2dyTeEI/sHlUhvJW++FAT+MreCWAzwKi2nh/rsWcr5dar/HZxTjMkp3+kjVLVGBC82f+r23HBtM8Q2BL5WZAP6TbAfq77ETZUSkZ8mZg6wse280TwIDAQAB
